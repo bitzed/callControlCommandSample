@@ -38,7 +38,7 @@ loadEnv();
 
 const CLIENT_ID = process.env.ZOOM_CLIENT_ID;
 const CLIENT_SECRET = process.env.ZOOM_CLIENT_SECRET;
-const REDIRECT_URI = process.env.ZOOM_REDIRECT_URI || 'https://dogfish-prime-nicely.ngrok-free.app/oauth';
+const REDIRECT_URI = process.env.ZOOM_REDIRECT_URI;
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const SCOPES = process.env.ZOOM_SCOPES || '';
 const TOKEN_FILE = path.join(__dirname, '.token.json');
@@ -303,6 +303,6 @@ server.listen(PORT, () => {
   console.log(`  local:    http://localhost:${PORT}/`);
   console.log(`  redirect: ${REDIRECT_URI}`);
   console.log(`  scopes:   ${SCOPES || '(app default)'}\n`);
-  console.log(`  Next: start ngrok ->  ngrok http --url=https://dogfish-prime-nicely.ngrok-free.app ${PORT}`);
+  console.log(`  Next: start ngrok ->  ngrok http ${PORT}`);
   console.log(`  Then open the ngrok URL (or http://localhost:${PORT}) and click Authorize.\n`);
 });
